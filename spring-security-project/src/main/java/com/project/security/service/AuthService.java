@@ -41,11 +41,13 @@ public class AuthService {
             throw new EmailAlreadyExistsException("Email already exists");
         }
 
+        Role role = request.getRole() != null ? request.getRole() : Role.USER;
+
         User user = User.builder()
                 .username(request.getUsername())
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .role(Role.USER)
+                .role(role)
                 .enabled(true)
                 .build();
 
