@@ -29,8 +29,8 @@ public class DataInitializer implements CommandLineRunner {
     }
 
     private void createIfMissing(String username, String email, String rawPassword, Role role) {
-        if (userRepository.existsByUsername(username)) {
-            log.info("[DataInitializer] User '{}' already exists, skipping.", username);
+        if (userRepository.existsByUsername(username) || userRepository.existsByEmail(email)) {
+            log.info("[DataInitializer] User '{}' or email '{}' already exists, skipping.", username, email);
             return;
         }
         User user = User.builder()
