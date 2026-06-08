@@ -1,0 +1,82 @@
+<div class="page">
+
+  <div class="page-header">
+    <div>
+      <h2 class="page-title">Catégories</h2>
+      <p class="page-subtitle">Organisez vos produits par catégorie</p>
+    </div>
+    <button class="btn-add" *ngIf="isAdmin" (click)="openAddForm()">
+      <span>+</span> Nouvelle catégorie
+    </button>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Catégorie</th>
+          <th>Description</th>
+          <th *ngIf="isAdmin">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="loading" class="loading-row">
+          <td [attr.colspan]="isAdmin ? 3 : 2">
+            <div class="spinner"></div>
+            <div>Chargement…</div>
+          </td>
+        </tr>
+
+        <ng-container *ngIf="!loading">
+          <tr *ngFor="let category of categories">
+            <td>
+              <div class="td-name">
+                <div class="cat-avatar">🏷️</div>
+                <span class="cat-name">{{ category.name }}</span>
+              </div>
+            </td>
+            <td><span class="td-desc">{{ category.description || '—' }}</span></td>
+            <td *ngIf="isAdmin">
+              <div class="actions-col">
+                <button class="btn-icon btn-edit" (click)="openEditForm(category)" title="Modifier">✏️</button>
+                <button class="btn-icon btn-del" (click)="deleteCategory(category.id!)" title="Supprimer">🗑️</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="categories.length === 0" class="empty-row">
+            <td [attr.colspan]="isAdmin ? 3 : 2">🏷️ Aucune catégorie trouvée</td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" *ngIf="showForm" (click)="cancelForm()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ editingCategory ? 'Modifier la catégorie' : 'Nouvelle catégorie' }}</h3>
+        <button class="modal-close" (click)="cancelForm()">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label for="cat-name">Nom de la catégorie</label>
+        <input id="cat-name" type="text" [(ngModel)]="formCategory.name" class="form-control" placeholder="Ex: Électronique" />
+      </div>
+
+      <div class="form-group">
+        <label for="cat-desc">Description</label>
+        <textarea id="cat-desc" [(ngModel)]="formCategory.description" class="form-control" placeholder="Description (optionnelle)"></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="cancelForm()">Annuler</button>
+        <button class="btn-save" (click)="saveCategory()">
+          {{ editingCategory ? 'Enregistrer' : 'Créer' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

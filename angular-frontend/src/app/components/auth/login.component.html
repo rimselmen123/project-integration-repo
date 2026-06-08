@@ -1,0 +1,70 @@
+<div class="auth-scene">
+  <!-- Background orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Glass card -->
+  <div class="glass-login">
+
+    <!-- Logo -->
+    <div class="logo-row">
+      <div class="logo-shield">🛡️</div>
+      <span class="logo-name">SecureApp</span>
+    </div>
+
+    <!-- Title -->
+    <div class="card-head">
+      <h2>Bon retour 👋</h2>
+      <p>Connectez-vous à votre espace de gestion</p>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <div class="field">
+        <label>Nom d'utilisateur</label>
+        <div class="input-wrap">
+          <span class="input-icon">👤</span>
+          <input
+            type="text"
+            formControlName="username"
+            [class.invalid]="submitted && f['username'].errors"
+            placeholder="Entrez votre identifiant"
+          />
+        </div>
+        <div *ngIf="submitted && f['username'].errors" class="err">Le nom d'utilisateur est requis</div>
+      </div>
+
+      <div class="field">
+        <label>Mot de passe</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔑</span>
+          <input
+            type="password"
+            formControlName="password"
+            [class.invalid]="submitted && f['password'].errors"
+            placeholder="Entrez votre mot de passe"
+          />
+        </div>
+        <div *ngIf="submitted && f['password'].errors" class="err">Le mot de passe est requis</div>
+      </div>
+
+      <div *ngIf="error" class="alert-err">⚠️ {{ error }}</div>
+
+      <button type="submit" class="btn-login" [disabled]="loading">
+        <span *ngIf="!loading">Se connecter</span>
+        <span *ngIf="loading" class="loading-row">
+          <span class="btn-spin"></span> Connexion…
+        </span>
+      </button>
+
+    </form>
+
+    <div class="card-foot">
+      Pas encore de compte ?
+      <a class="link-register" (click)="navigateToRegister()">Créer un compte</a>
+    </div>
+
+  </div>
+</div>

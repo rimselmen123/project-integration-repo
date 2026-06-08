@@ -1,0 +1,75 @@
+<div class="page">
+
+  <div class="page-header">
+    <h2 class="page-title">Utilisateurs</h2>
+    <p class="page-subtitle">Administration des comptes et des rôles</p>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Utilisateur</th>
+          <th>Rôle</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="loading" class="loading-row">
+          <td colspan="4">
+            <div class="spinner"></div>
+            <div>Chargement…</div>
+          </td>
+        </tr>
+
+        <ng-container *ngIf="!loading">
+          <tr *ngFor="let user of users">
+            <td>
+              <div class="user-cell">
+                <div class="user-avatar" [class.admin-av]="user.role === 'ADMIN'">
+                  {{ user.username.charAt(0).toUpperCase() }}
+                </div>
+                <div>
+                  <div class="user-name">{{ user.username }}</div>
+                  <div class="user-email">{{ user.email }}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="role-badge"
+                [class.role-admin]="user.role === 'ADMIN'"
+                [class.role-user]="user.role === 'USER'">
+                {{ user.role === 'ADMIN' ? '👑 Admin' : '👤 User' }}
+              </span>
+            </td>
+            <td>
+              <span class="status-badge"
+                [class.status-active]="user.enabled"
+                [class.status-inactive]="!user.enabled">
+                {{ user.enabled ? '● Actif' : '○ Inactif' }}
+              </span>
+            </td>
+            <td>
+              <div class="actions-col">
+                <button
+                  class="btn-toggle"
+                  [class.disable]="user.enabled"
+                  (click)="toggleStatus(user)"
+                  [title]="user.enabled ? 'Désactiver' : 'Activer'">
+                  {{ user.enabled ? '⏸ Désactiver' : '▶ Activer' }}
+                </button>
+                <button class="btn-icon" (click)="deleteUser(user.id!)" title="Supprimer">🗑️</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="users.length === 0" class="empty-row">
+            <td colspan="4">👥 Aucun utilisateur trouvé</td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+
+</div>

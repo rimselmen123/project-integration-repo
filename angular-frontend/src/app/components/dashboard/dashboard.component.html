@@ -1,0 +1,123 @@
+<div class="dashboard">
+
+  <!-- Header -->
+  <div class="dash-header">
+    <div class="dash-greeting">Tableau de bord</div>
+    <h1 class="dash-title">Bienvenue 👋</h1>
+    <p class="dash-subtitle">Vue d'ensemble de votre système de gestion</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid" *ngIf="!loading">
+    <div class="stat-card">
+      <div class="stat-icon-wrap si-indigo">📦</div>
+      <div class="stat-body">
+        <div class="stat-value">{{ stats.totalProducts }}</div>
+        <div class="stat-label">Produits</div>
+        <div class="stat-trend trend-up">↑ Total</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap si-cyan">🏷️</div>
+      <div class="stat-body">
+        <div class="stat-value">{{ stats.totalCategories }}</div>
+        <div class="stat-label">Catégories</div>
+        <div class="stat-trend trend-neutral">→ Actives</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap si-green">✅</div>
+      <div class="stat-body">
+        <div class="stat-value">{{ stats.inStockProducts }}</div>
+        <div class="stat-label">En stock</div>
+        <div class="stat-trend trend-up">↑ Disponibles</div>
+      </div>
+    </div>
+
+    <div class="stat-card" *ngIf="isAdmin">
+      <div class="stat-icon-wrap si-purple">👥</div>
+      <div class="stat-body">
+        <div class="stat-value">{{ stats.totalUsers }}</div>
+        <div class="stat-label">Utilisateurs</div>
+        <div class="stat-trend trend-neutral">→ Inscrits</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="stats-grid" *ngIf="loading">
+    <div class="stat-card" *ngFor="let i of [1,2,3,4]">
+      <div class="stat-icon-wrap" style="background:rgba(255,255,255,0.04)"></div>
+      <div class="stat-body">
+        <div style="height:32px;width:60px;background:rgba(255,255,255,0.04);border-radius:6px;margin-bottom:8px"></div>
+        <div style="height:12px;width:80px;background:rgba(255,255,255,0.03);border-radius:4px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="section-header">
+    <div>
+      <div class="section-title">Actions rapides</div>
+      <div class="section-subtitle">Accédez rapidement aux modules de gestion</div>
+    </div>
+  </div>
+
+  <div class="actions-grid">
+    <a routerLink="/products" class="action-card">
+      <div class="action-icon-wrap ai-indigo">📦</div>
+      <div class="action-body">
+        <h3>Gérer les produits</h3>
+        <p>Ajouter, modifier ou supprimer des produits</p>
+      </div>
+      <span class="action-arrow">→</span>
+    </a>
+
+    <a routerLink="/categories" class="action-card">
+      <div class="action-icon-wrap ai-cyan">🏷️</div>
+      <div class="action-body">
+        <h3>Gérer les catégories</h3>
+        <p>Organiser vos produits par catégorie</p>
+      </div>
+      <span class="action-arrow">→</span>
+    </a>
+
+    <a routerLink="/users" class="action-card" *ngIf="isAdmin">
+      <div class="action-icon-wrap ai-purple">👥</div>
+      <div class="action-body">
+        <h3>Gérer les utilisateurs</h3>
+        <p>Administration des comptes et des rôles</p>
+      </div>
+      <span class="action-arrow">→</span>
+    </a>
+  </div>
+
+  <!-- Activity -->
+  <div class="section-header">
+    <div>
+      <div class="section-title">Activité système</div>
+      <div class="section-subtitle">État général de la plateforme</div>
+    </div>
+  </div>
+
+  <div class="activity-card">
+    <div class="activity-item">
+      <div class="activity-dot dot-indigo"></div>
+      <div class="activity-text">Base de données <strong>PostgreSQL</strong> connectée</div>
+      <div class="activity-time">Maintenant</div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-dot dot-cyan"></div>
+      <div class="activity-text">API <strong>Spring Boot</strong> opérationnelle sur port 8080</div>
+      <div class="activity-time">Actif</div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-dot dot-green"></div>
+      <div class="activity-text">Authentification <strong>JWT</strong> active</div>
+      <div class="activity-time">Sécurisé</div>
+    </div>
+  </div>
+
+</div>

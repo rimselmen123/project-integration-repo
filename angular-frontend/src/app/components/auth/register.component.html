@@ -1,0 +1,93 @@
+<div class="auth-scene">
+  <!-- Background orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Glass card -->
+  <div class="glass-register">
+
+    <!-- Logo -->
+    <div class="logo-row">
+      <div class="logo-shield">🛡️</div>
+      <span class="logo-name">SecureApp</span>
+    </div>
+
+    <!-- Title -->
+    <div class="card-head">
+      <h2>Créer un compte ✨</h2>
+      <p>Rejoignez la plateforme en quelques secondes</p>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <div class="field">
+        <label>Nom d'utilisateur</label>
+        <div class="input-wrap">
+          <span class="input-icon">👤</span>
+          <input
+            type="text"
+            formControlName="username"
+            [class.invalid]="submitted && f['username'].errors"
+            placeholder="Minimum 3 caractères"
+          />
+        </div>
+        <div *ngIf="submitted && f['username'].errors" class="err">
+          <span *ngIf="f['username'].errors['required']">Requis</span>
+          <span *ngIf="f['username'].errors['minlength']">Minimum 3 caractères</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Adresse email</label>
+        <div class="input-wrap">
+          <span class="input-icon">✉️</span>
+          <input
+            type="email"
+            formControlName="email"
+            [class.invalid]="submitted && f['email'].errors"
+            placeholder="votre@email.com"
+          />
+        </div>
+        <div *ngIf="submitted && f['email'].errors" class="err">
+          <span *ngIf="f['email'].errors['required']">Requis</span>
+          <span *ngIf="f['email'].errors['email']">Email invalide</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Mot de passe</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔑</span>
+          <input
+            type="password"
+            formControlName="password"
+            [class.invalid]="submitted && f['password'].errors"
+            placeholder="Min. 6 caractères"
+          />
+        </div>
+        <div *ngIf="submitted && f['password'].errors" class="err">
+          <span *ngIf="f['password'].errors['required']">Requis</span>
+          <span *ngIf="f['password'].errors['minlength']">Min. 6 caractères</span>
+        </div>
+      </div>
+
+      <div *ngIf="error" class="alert-err">⚠️ {{ error }}</div>
+
+      <button type="submit" class="btn-register" [disabled]="loading">
+        <span *ngIf="!loading">Créer mon compte</span>
+        <span *ngIf="loading" class="loading-row">
+          <span class="btn-spin"></span> Création…
+        </span>
+      </button>
+
+    </form>
+
+    <div class="card-foot">
+      Déjà un compte ?
+      <a class="link-login" (click)="navigateToLogin()">Se connecter</a>
+    </div>
+
+  </div>
+</div>

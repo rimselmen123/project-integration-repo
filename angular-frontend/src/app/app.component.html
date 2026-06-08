@@ -1,0 +1,6 @@
+<div class="app-shell" [class.auth-layout]="!isAuthenticated" [class.app-layout]="isAuthenticated">
+  <app-navbar *ngIf="isAuthenticated"></app-navbar>
+  <main class="app-main">
+    <router-outlet></router-outlet>
+  </main>
+</div>
